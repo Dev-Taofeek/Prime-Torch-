@@ -1,0 +1,1 @@
+export const heroImage = (shade: string) => ({ backgroundImage: `${shade},url(/hero.jpg),url("https://images.unsplash.com/photo-1473649085228-583485e6e4d7?fm=jpg&q=70&w=2000&auto=format&fit=crop")`, backgroundSize: "cover", backgroundPosition: "center", backgroundColor: "#2c1160" });
