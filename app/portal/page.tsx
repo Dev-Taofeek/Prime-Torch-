@@ -4,6 +4,8 @@ import { motion, MotionConfig } from "framer-motion";
 import { Bar, BarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { Logo } from "@/components/site";
 import Exam from "@/components/exam";
+import Shell from "@/components/shell";
+import Overview from "@/components/overview";
 import Table from "@/components/table";
 import { Editor } from "@/components/content";
 import { modules } from "@/lib/modules";
@@ -40,20 +42,18 @@ export default function Portal() {
   const [kid, setKid] = useState(Object.keys(kids)[0]);
   const data = kids[role === "Parent" ? kid : Object.keys(kids)[0]];
   const results = data.scores.map(([s, n]) => [s, `${n}%`, n >= 80 ? "A" : "B"]);
-  if (!signedIn) return <main className="grid min-h-screen place-items-center bg-mist p-4"><form className="panel w-full max-w-md space-y-4" onSubmit={(e) => { e.preventDefault(); setSignedIn(true); log(`${role} signed in (demo)`); }}>
+  if (!signedIn) return <main className="grid min-h-screen place-items-center bg-gradient-to-br from-[#2c1160] via-deep to-rich p-4"><form className="panel rise w-full max-w-md space-y-4 !rounded-2xl !p-8 shadow-2xl" onSubmit={(e) => { e.preventDefault(); setSignedIn(true); log(`${role} signed in (demo)`); }}>
     <Logo /><p className="text-sm">Demonstration sign-in. No real accounts or passwords.</p>
     <div className="grid grid-cols-2 gap-2">{(Object.keys(roles) as Role[]).map((r) => <button type="button" key={r} aria-pressed={r === role} className={`btn ${r === role ? "" : "ghost"}`} onClick={() => setRole(r)}>{r}</button>)}</div>
     {role === "Student" && <label className="block text-sm">Class<input className="field mt-1" readOnly value="SS2" /></label>}
     <label className="block text-sm">{role === "Student" || role === "Teacher" ? "School ID" : "Email"}<input className="field mt-1" readOnly value={roles[role].login} /></label>
     <label className="block text-sm">Password<input key={role} type="password" className="field mt-1" defaultValue="demo1234" required /></label>
     <button className="btn w-full">Sign in as {role}</button></form></main>;
-  return <MotionConfig reducedMotion="user"><div className="min-h-screen bg-mist/50 md:grid md:grid-cols-[15rem_1fr]">
-    <aside className={`p-4 ${role === "Administrator" ? "bg-deep text-white" : "bg-white"}`}><p className="font-extrabold">PRIME TORCH</p><button className="mt-2 underline md:hidden" aria-expanded={menu} onClick={() => setMenu(!menu)}>{menu ? "Close menu" : "Menu"}</button><nav className={`${menu ? "flex" : "hidden"} mt-4 flex-col gap-1 md:flex`}>{roles[role].nav.split("|").map((n) => <button key={n} onClick={() => { setView(n); setMenu(false); }} className={`whitespace-nowrap rounded-md px-3 py-2 text-left text-sm ${view === n ? "bg-rich text-white" : ""}`}>{n}</button>)}<button className="px-3 py-2 text-left text-sm underline" onClick={() => { setSignedIn(false); setView("Dashboard"); }}>Switch account</button></nav></aside>
+  return <MotionConfig reducedMotion="user"><Shell nav={roles[role].nav.split("|")} view={view} go={setView} who={roles[role].who.split(",")[0]} role={role} exit={() => { setSignedIn(false); setView("Dashboard"); }}>
     <motion.main key={role + view + kid} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="min-w-0 space-y-4 p-4 md:p-8">
       <div className="flex flex-wrap justify-between gap-3"><div><h1 className="text-2xl font-bold">{view}</h1><p className="text-sm">{roles[role].who}. Demo data, First Term 2026/2027.</p></div>
         {role === "Parent" && <select aria-label="Child" className="field w-auto" value={kid} onChange={(e) => setKid(e.target.value)}>{Object.keys(kids).map((k) => <option key={k}>{k}</option>)}</select>}</div>
-      {view === "Dashboard" && <><div className="grid grid-cols-2 gap-3 lg:grid-cols-4">{stats[role].map(([l, v]) => <div key={l} className="panel"><p className="text-sm">{l}</p><p className="mt-1 text-2xl font-bold text-deep">{role === "Parent" && l === "Upcoming exams" && kid.startsWith("Esther") ? "1" : v}</p></div>)}</div>
-        <div className="panel h-72"><p className="font-bold">{role === "Teacher" || role === "Administrator" ? "Subject averages (sample)" : `Subject performance, attendance ${data.att}%`}</p><ResponsiveContainer width="100%" height="90%"><BarChart data={data.scores.map(([subject, score]) => ({ subject, score }))}><XAxis dataKey="subject" /><YAxis domain={[0, 100]} width={32} /><Tooltip /><Bar dataKey="score" fill="#5426A8" /></BarChart></ResponsiveContainer></div></>}
+      {view === "Dashboard" && <Overview name={roles[role].who.split(",")[0]} stats={stats[role].map(([l, v]): [string, string] => [l, role === "Parent" && l === "Upcoming exams" && kid.startsWith("Esther") ? "1" : v])} scores={data.scores} att={data.att} nav={roles[role].nav.split("|")} go={setView} />}
       {view === "Examination" && <Exam />}
       {view === "Results" && <><Table key={kid} id={`results:${kid}`} cols={["Subject", "Score", "Grade"]} initial={results} /><button className="btn" onClick={() => window.print()}>Print report card</button></>}
       {modules[view] && (() => { const m = modules[view]; const child = role === "Parent" ? kid.split(" ")[0] : role === "Student" ? "Daniel" : ""; const personal = ["Attendance Records", "Teacher Feedback"].includes(view) && child; return <Table key={role + view + kid} id={personal ? `${view}:${child}` : view} cols={m.cols} initial={personal ? m.rows.filter((r) => r[0].startsWith(child)) : m.rows} add={m.by?.includes(role) ? m.add : undefined} edit={m.edit?.includes(role)} />; })()}
@@ -64,5 +64,5 @@ export default function Portal() {
       {view === "News" && <Table id="news" cols={["Title", "Story"]} add="Publish news" edit initial={[]} />}
       {view === "Audit Logs" && <div className="panel space-y-2 text-sm">{audit.length ? audit.map((a, i) => <p key={i}>{a[0]}: {a[1]}</p>) : <p>No activity recorded yet.</p>}</div>}
       {view === "Reports" && <div className="panel h-72"><ResponsiveContainer><BarChart data={[["Mon", 94], ["Tue", 92], ["Wed", 95], ["Thu", 91], ["Fri", 89]].map(([day, rate]) => ({ day, rate }))}><XAxis dataKey="day" /><YAxis domain={[0, 100]} /><Tooltip /><Bar dataKey="rate" name="Attendance %" fill="#7546C8" /></BarChart></ResponsiveContainer></div>}
-    </motion.main></div></MotionConfig>;
+    </motion.main></Shell></MotionConfig>;
 }

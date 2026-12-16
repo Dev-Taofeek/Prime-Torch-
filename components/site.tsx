@@ -3,16 +3,16 @@ import Link from "next/link";
 import { useState } from "react";
 import { Flame, Menu, X } from "lucide-react";
 const links = [["About", "/about"], ["Academics", "/academics"], ["School Life", "/school-life"], ["News", "/news"], ["Admissions", "/admissions"], ["Contact", "/contact"]];
-export const Logo = () => <Link href="/" className="flex items-center gap-2 text-lg font-extrabold text-deep"><Flame aria-hidden />PRIME TORCH</Link>;
+export const Logo = ({ light = false }: { light?: boolean }) => <Link href="/" className={`flex items-center gap-2 text-lg font-extrabold ${light ? "text-white" : "text-deep"}`}><Flame aria-hidden />PRIME TORCH</Link>;
 export function Header() {
   const [open, setOpen] = useState(false);
-  return <header className="sticky top-0 z-20 border-b border-deep/10 bg-white">
+  return <header className="sticky top-0 z-20 bg-[#2c1160] text-white shadow-lg">
     <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-5 py-4">
-      <Logo />
+      <Logo light />
       <button className="lg:hidden" onClick={() => setOpen(!open)} aria-label="Toggle menu">{open ? <X /> : <Menu />}</button>
-      <nav className={`${open ? "flex" : "hidden"} w-full flex-col gap-4 text-sm font-medium lg:flex lg:w-auto lg:flex-row lg:items-center`}>
-        {links.map(([n, h]) => <Link key={h} href={h} onClick={() => setOpen(false)} className="hover:text-deep">{n}</Link>)}
-        <Link href="/portal" className="btn">School portal</Link>
+      <nav className={`${open ? "rise flex" : "hidden"} w-full flex-col gap-4 text-sm font-medium lg:flex lg:w-auto lg:flex-row lg:items-center`}>
+        {links.map(([n, h]) => <Link key={h} href={h} onClick={() => setOpen(false)} className="border-b-2 border-transparent py-1 transition hover:border-white">{n}</Link>)}
+        <Link href="/portal" className="btn ghost">School portal</Link>
       </nav>
     </div>
   </header>;

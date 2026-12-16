@@ -1,26 +1,25 @@
 import Link from "next/link";
-import { BookOpen, Blocks, GraduationCap, Flame } from "lucide-react";
-import { Headline } from "@/components/content";
+import { ArrowRight, Award, BookOpen, Blocks, FlaskConical, GraduationCap, Music, ShieldCheck, Trophy, Lightbulb, Users } from "lucide-react";
 import { Header, Footer } from "@/components/site";
-const stages = [{ n: "Nursery", a: "Ages 2 to 5", t: "Gentle routines, play and early language.", I: Blocks }, { n: "Primary", a: "Ages 6 to 11", t: "Confident reading, numeracy and discovery.", I: BookOpen }, { n: "Secondary", a: "Ages 12 to 17", t: "Depth, discipline and examination readiness.", I: GraduationCap }];
-const bands: [string, [string, string][]][] = [
-  ["Why families choose Prime Torch", [["Attentive teaching", "Teachers follow each learner's progress and share it with parents."], ["Academic standards", "Regular assessment, feedback and revision support."], ["Character", "Respect, responsibility and service in daily school life."]]],
-  ["Life at school", [["Facilities", "Library, laboratories, ICT room and safe play areas."], ["Activities", "Debate, coding, music, football and athletics."], ["Achievements", "Sample highlight: regional science quiz finalists."]]],
-  ["News and upcoming events", [["Second term resumes", "11 January 2027"], ["Inter-house sports", "22 January 2027"], ["Science exhibition", "12 February 2027"]]],
-  ["From our parents (sample)", [["Mrs. Bello", "My daughter now looks forward to school every morning."], ["Mr. Okafor", "The teacher feedback helps us support study at home."], ["Mrs. Lawal", "Warm staff and clear communication."]]],
-];
+import { Headline } from "@/components/content";
+const pillars = [[Award, "Academic excellence", "Clear goals and regular feedback"], [ShieldCheck, "Safe and caring", "Every child is known"], [Lightbulb, "Curious minds", "Science, arts and technology"], [Users, "Character", "Respect and responsibility"]] as const;
+const stages = [{ n: "Nursery", h: "/nursery", a: "Ages 2 to 5", t: "Gentle routines, play and early language.", I: Blocks, c: "bg-mist" }, { n: "Primary", h: "/primary", a: "Ages 6 to 11", t: "Confident reading, numeracy and discovery.", I: BookOpen, c: "bg-rich text-white" }, { n: "Secondary", h: "/senior-secondary", a: "Ages 12 to 17", t: "Depth, discipline and examination readiness.", I: GraduationCap, c: "bg-deep text-white" }];
+const life = [[FlaskConical, "Laboratories and ICT", "Hands-on science and computing."], [Trophy, "Sports and achievement", "Athletics, football and quiz teams."], [Music, "Arts and clubs", "Music, debate, press and coding."]] as const;
+const news = [["11 Jan", "Second term resumes"], ["22 Jan", "Inter-house sports"], ["12 Feb", "Science exhibition"]];
+const quotes = [["Mrs. Bello", "My daughter now looks forward to school every morning."], ["Mr. Okafor", "The teacher feedback helps us support study at home."], ["Mrs. Lawal", "Warm staff and clear communication."]];
 export default function Home() {
   return <><Header /><main>
-    <section className="bg-deep text-white"><div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[3fr_2fr]">
-      <div><h1 className="text-4xl font-extrabold leading-tight md:text-6xl"><Headline /></h1>
-        <p className="mt-5 max-w-xl text-lg leading-8 text-mist">Prime Torch is a Nursery, Primary and Secondary school where careful teaching and good character grow together.</p>
-        <div className="mt-8 flex flex-wrap gap-3"><Link href="/admissions" className="btn ghost">Apply for admission</Link><Link href="/about" className="btn ring-1 ring-white/50">Explore our school</Link></div></div>
-      <div className="grid aspect-[4/5] place-items-center rounded-t-full bg-rich" aria-hidden><Flame className="size-40" strokeWidth={1} /></div>
-    </div></section>
-    <section className="mx-auto max-w-6xl px-5 py-16"><h2 className="text-3xl font-bold">One school, three stages</h2>
-      <div className="mt-8 grid md:grid-cols-3">{stages.map(({ n, a, t, I }) => <Link href="/academics" key={n} className="border-t-4 border-deep p-6 hover:bg-mist"><I className="text-deep" /><h3 className="mt-4 text-xl font-bold">{n}</h3><p className="text-sm text-rich">{a}</p><p className="mt-2">{t}</p></Link>)}</div></section>
-    <section className="bg-mist px-5 py-16"><blockquote className="mx-auto max-w-3xl text-center"><p className="text-2xl font-semibold leading-10">“We want every child to leave us able to think clearly, act kindly and keep learning.”</p><footer className="mt-4 text-deep">The Principal’s welcome (sample)</footer></blockquote></section>
-    {bands.map(([h, items]) => <section key={h} className="mx-auto max-w-6xl px-5 py-12"><h2 className="text-2xl font-bold">{h}</h2><div className="mt-6 grid gap-6 md:grid-cols-3">{items.map(([a, b]) => <div key={a} className="border-l-2 border-rich pl-4"><h3 className="font-bold text-deep">{a}</h3><p className="mt-1 leading-7">{b}</p></div>)}</div></section>)}
-    <section className="mx-auto my-12 max-w-6xl bg-deep px-8 py-12 text-white"><h2 className="text-3xl font-bold">Admissions are open for 2027/2028</h2><Link href="/admissions" className="btn ghost mt-6">Apply for admission</Link></section>
+    <section className="relative bg-cover bg-center text-white" style={{ backgroundImage: "linear-gradient(90deg,rgba(38,14,84,.95),rgba(84,38,168,.55)),url(/hero.jpg)", backgroundColor: "#5426A8" }}>
+      <div aria-hidden className="absolute right-0 top-0 hidden h-full w-2/5 overflow-hidden md:block">{[34, 26, 18, 10].map((s) => <span key={s} className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/20" style={{ width: `${s}rem`, height: `${s}rem` }} />)}<GraduationCap className="absolute left-1/2 top-1/2 size-28 -translate-x-1/2 -translate-y-1/2" strokeWidth={1} /></div>
+      <div className="rise relative mx-auto max-w-6xl px-5 pb-32 pt-20 md:pt-28"><h1 className="serif max-w-2xl text-5xl leading-[1.05] md:text-7xl"><Headline /></h1>
+        <p className="mt-6 max-w-xl text-lg leading-8 text-mist">Nursery, Primary and Secondary education where careful teaching and good character grow together.</p>
+        <div className="mt-8 flex flex-wrap gap-3"><Link href="/admissions" className="btn ghost">Apply for admission <ArrowRight className="size-4" /></Link><Link href="/about" className="btn ring-1 ring-white/50">Explore our school</Link></div></div></section>
+    <div className="rise relative mx-auto -mt-16 grid max-w-6xl grid-cols-2 gap-px overflow-hidden rounded-xl bg-deep/10 shadow-2xl shadow-deep/20 lg:grid-cols-4">{pillars.map(([I, h, t]) => <div key={h} className="bg-white p-5"><I className="text-deep" /><h2 className="mt-3 font-bold">{h}</h2><p className="text-sm">{t}</p></div>)}</div>
+    <section className="mx-auto max-w-6xl px-5 py-20"><h2 className="serif text-4xl">One school, three stages</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{stages.map(({ n, h, a, t, I, c }) => <Link key={n} href={h} className={`group flex min-h-72 flex-col justify-end rounded-2xl p-7 transition hover:-translate-y-2 hover:shadow-xl ${c}`}><I className="mb-auto size-12" strokeWidth={1.25} /><h3 className="serif text-3xl">{n}</h3><p className="text-sm opacity-80">{a}</p><p className="mt-3">{t}</p><ArrowRight className="mt-4 transition group-hover:translate-x-2" /></Link>)}</div></section>
+    <section className="bg-mist px-5 py-20"><div className="mx-auto max-w-6xl"><h2 className="serif text-4xl">Life beyond the classroom</h2><div className="mt-8 grid gap-5 md:grid-cols-3">{life.map(([I, h, t]) => <Link href="/school-life" key={h} className="rounded-xl bg-white p-6 transition hover:shadow-lg"><I className="size-8 text-rich" /><h3 className="mt-4 font-bold">{h}</h3><p className="mt-1">{t}</p></Link>)}</div></div></section>
+    <blockquote className="mx-auto max-w-3xl px-5 py-20 text-center"><p className="serif text-3xl leading-snug text-deep">“We want every child to leave us able to think clearly, act kindly and keep learning.”</p><footer className="mt-4">The Principal’s welcome (sample)</footer></blockquote>
+    <section className="mx-auto grid max-w-6xl gap-10 px-5 pb-20 md:grid-cols-2"><div><h2 className="serif text-3xl">News and events</h2>{news.map(([d, t]) => <Link href="/news" key={t} className="mt-3 flex items-center gap-4 border-b border-deep/10 pb-3"><span className="w-20 rounded-lg bg-deep py-3 text-center text-sm font-bold text-white">{d}</span>{t}</Link>)}</div>
+      <div><h2 className="serif text-3xl">From parents (sample)</h2>{quotes.map(([n, q]) => <figure key={n} className="mt-3 rounded-xl border border-deep/10 p-4"><p>“{q}”</p><figcaption className="mt-1 text-sm font-bold text-deep">{n}</figcaption></figure>)}</div></section>
+    <section className="bg-deep px-5 py-16 text-center text-white"><h2 className="serif text-4xl">Admissions are open for 2027/2028</h2><Link href="/admissions" className="btn ghost mt-6">Apply for admission</Link></section>
   </main><Footer /></>;
 }
