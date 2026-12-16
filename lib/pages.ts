@@ -3,6 +3,13 @@ export const pages: Record<string, [string, string, [string, string][]]> = {
   academics: ["Academics", "A clear path through every stage.", [["Nursery", "Early language, numbers, play and social skills."], ["Primary", "Strong literacy and numeracy, science, creativity and values."], ["Junior Secondary", "A broad curriculum that builds study habits."], ["Senior Secondary", "Focused subject pathways and examination preparation."]]],
   "school-life": ["School Life", "Learning continues beyond the classroom.", [["Clubs", "Debate, coding, science, press and music."], ["Sports", "Football, athletics, table tennis and inter-house games."], ["Facilities", "Library, science laboratories, ICT room and play areas."], ["Gallery", "School photographs will appear here once supplied."]]],
   news: ["News and Events", "What is happening at Prime Torch.", [["Inter-house sports", "Friday 22 January 2027. Parents are welcome."], ["Science exhibition", "Students present term projects on 12 February 2027."], ["Second term resumption", "Monday 11 January 2027."]]],
+  mission: ["Mission and Vision", "What guides our work.", [["Mission", "To raise confident, disciplined and curious learners."], ["Vision", "A school families trust for excellence and character."], ["Values", "Respect, diligence, honesty and service."]]],
+  leadership: ["School Leadership", "The people responsible for each stage.", [["Principal", "Leads the school and Senior Secondary."], ["Head of Primary", "Oversees literacy, numeracy and pupil welfare."], ["Head of Nursery", "Leads early years care and learning."]]],
+  nursery: ["Nursery Education", "A gentle and secure start.", [["Learning", "Language, early numbers and discovery through play."], ["Care", "Small routines that build independence."]]],
+  primary: ["Primary Education", "Strong foundations.", [["Core", "English, mathematics, science and civics."], ["Enrichment", "Art, music, sport and computing."]]],
+  "junior-secondary": ["Junior Secondary", "Breadth and study habits.", [["Curriculum", "Languages, sciences, humanities and technology."], ["Support", "Regular feedback and mentoring."]]],
+  "senior-secondary": ["Senior Secondary", "Preparation for what comes next.", [["Pathways", "Science, arts and commercial subjects."], ["Examinations", "Mock papers, revision and guidance."]]],
+  gallery: ["Gallery", "Moments from school.", []],
   contact: ["Contact Us", "Visit, call or write to the school office.", [["Office hours", "Monday to Friday, 8:00 am to 4:00 pm."], ["Email", "admissions@primetorch.example (demonstration address)"], ["Visits", "Ask the office to arrange a guided tour."]]],
   admissions: ["Admissions", "Apply for a place in four short sections.", []],
 };

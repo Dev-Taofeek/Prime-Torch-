@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-const fields = ["Applicant full name", "Date of birth", "Parent or guardian name", "Phone number", "Email address", "Previous school"];
+const fields = ["Applicant full name", "Date of birth", "Parent or guardian name", "Gender", "Home address", "Relationship to applicant", "Phone number", "Email address", "Previous school"];
 export default function Apply() {
   const [ref, setRef] = useState("");
   if (ref) return <div className="panel" role="status"><h2 className="text-xl font-bold text-deep">Application received</h2><p className="mt-2">Demo reference {ref}. Nothing was sent or stored.</p><button className="btn ghost mt-4" onClick={() => setRef("")}>Start another</button></div>;

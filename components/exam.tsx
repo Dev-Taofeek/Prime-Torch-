@@ -1,10 +1,13 @@
 "use client";
 import { useEffect, useState } from "react";
+import { useStored } from "@/lib/store";
 const bank: [string, string, string[]][] = [["Mathematics", "Solve 3x + 5 = 20.", ["3", "5", "8", "15"]], ["Mathematics", "What is 15% of 200?", ["15", "20", "30", "35"]], ["English", "Choose the synonym of “rapid”.", ["slow", "swift", "late", "calm"]], ["English", "She ___ to school daily.", ["go", "goes", "going", "gone"]], ["Physics", "What is the SI unit of force?", ["joule", "watt", "newton", "pascal"]], ["Physics", "Speed is distance divided by", ["mass", "time", "force", "area"]]];
 export default function Exam() {
+  const [custom] = useStored<string[][]>("questions", []);
+  const [mins] = useStored("minutes", 10);
   const [qs, setQs] = useState<typeof bank>([]);
   const [i, setI] = useState(0);
-  const [left, setLeft] = useState(600);
+  const [left, setLeft] = useState(0);
   const [ans, setAns] = useState<Record<number, string>>({});
   const [marked, setMarked] = useState<number[]>([]);
   const [log, setLog] = useState<string[]>([]);
@@ -13,14 +16,14 @@ export default function Exam() {
   const live = qs.length > 0 && !done;
   useEffect(() => {
     if (!live) return;
-    const end = Date.now() + 600000;
+    const end = Date.now() + mins * 60000;
     const t = setInterval(() => { const s = Math.max(0, Math.round((end - Date.now()) / 1000)); setLeft(s); if (!s) setDone(true); }, 500);
     const hide = () => { if (document.hidden) setLog((l) => [...l, `Tab switched at ${new Date().toLocaleTimeString()}`]); };
     document.addEventListener("visibilitychange", hide);
     return () => { clearInterval(t); document.removeEventListener("visibilitychange", hide); };
   }, [live]);
   if (done) return <div className="panel" role="status"><h2 className="text-xl font-bold">Examination submitted</h2><p>You answered {Object.keys(ans).length} of {qs.length} questions. {log.length} tab switches were logged.</p></div>;
-  if (!qs.length) return <div className="panel"><h2 className="text-xl font-bold">Mock examination</h2><p className="my-3">Six questions, 10 minutes. Questions are shuffled. Leaving the tab is logged; this cannot fully prevent cheating. The paper submits when time ends.</p><button className="btn" onClick={() => setQs([...bank].sort(() => Math.random() - 0.5))}>Start examination</button></div>;
+  if (!qs.length) return <div className="panel"><h2 className="text-xl font-bold">Mock examination</h2><p className="my-3">{bank.length + custom.length} questions, {mins} minutes. Questions are shuffled. Leaving the tab is logged; this cannot fully prevent cheating. The paper submits when time ends.</p><button className="btn" onClick={() => { setLeft(mins * 60); setQs([...bank, ...custom.map((c): [string, string, string[]] => [c[0], c[1], c.slice(2, 6)])].sort(() => Math.random() - 0.5)); }}>Start examination</button></div>;
   const [subject, q, opts] = qs[i];
   return <div className="grid gap-4 lg:grid-cols-[1fr_16rem]"><div className="panel">
     <div className="flex justify-between text-sm font-semibold text-deep"><span>{subject}, question {i + 1} of {qs.length}</span><span role="timer">{Math.floor(left / 60)}:{String(left % 60).padStart(2, "0")}</span></div>

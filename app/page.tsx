@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookOpen, Blocks, GraduationCap, Flame } from "lucide-react";
+import { Headline } from "@/components/content";
 import { Header, Footer } from "@/components/site";
 const stages = [{ n: "Nursery", a: "Ages 2 to 5", t: "Gentle routines, play and early language.", I: Blocks }, { n: "Primary", a: "Ages 6 to 11", t: "Confident reading, numeracy and discovery.", I: BookOpen }, { n: "Secondary", a: "Ages 12 to 17", t: "Depth, discipline and examination readiness.", I: GraduationCap }];
 const bands: [string, [string, string][]][] = [
@@ -11,7 +12,7 @@ const bands: [string, [string, string][]][] = [
 export default function Home() {
   return <><Header /><main>
     <section className="bg-deep text-white"><div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-20 md:grid-cols-[3fr_2fr]">
-      <div><h1 className="text-4xl font-extrabold leading-tight md:text-6xl">Light the way to a lifetime of learning.</h1>
+      <div><h1 className="text-4xl font-extrabold leading-tight md:text-6xl"><Headline /></h1>
         <p className="mt-5 max-w-xl text-lg leading-8 text-mist">Prime Torch is a Nursery, Primary and Secondary school where careful teaching and good character grow together.</p>
         <div className="mt-8 flex flex-wrap gap-3"><Link href="/admissions" className="btn ghost">Apply for admission</Link><Link href="/about" className="btn ring-1 ring-white/50">Explore our school</Link></div></div>
       <div className="grid aspect-[4/5] place-items-center rounded-t-full bg-rich" aria-hidden><Flame className="size-40" strokeWidth={1} /></div>
